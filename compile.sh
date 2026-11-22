@@ -15,7 +15,7 @@ latexmk -xelatex -interaction=nonstopmode -outdir="$BUILD" \
 
 # The cover letter and research plan are plain pdflatex documents
 latexmk -pdf -interaction=nonstopmode -outdir="$BUILD" \
-  "Cover Letter.tex" "Research Plan.tex" Fulbright_Research_Plan.tex
+  "Cover Letter.tex" "Research Plan.tex" Fulbright_Research_Plan.tex Fulbright_Bibliography.tex
 
 cp "$BUILD/resume.pdf"                  "$ROOT/Avi_Kadria_CV.pdf"
 cp "$BUILD/resume_no_publications.pdf"  "$ROOT/Avi_Kadria_CV_No_Publications.pdf"
@@ -24,3 +24,4 @@ cp "$BUILD/Avi_Kadria_Fulbright_CV.pdf" "$ROOT/Avi_Kadria_Fulbright_CV.pdf"
 cp "$BUILD/Cover Letter.pdf"            "$ROOT/Avi_Kadria_Cover_Letter.pdf"
 cp "$BUILD/Research Plan.pdf"           "$ROOT/Avi_Kadria_Research_Plan.pdf"
 cp "$BUILD/Fulbright_Research_Plan.pdf" "$ROOT/Avi_Kadria_Fulbright_Research_Plan.pdf"
+cp "$BUILD/Fulbright_Bibliography.pdf"  "$ROOT/Avi_Kadria_Fulbright_Bibliography.pdf"

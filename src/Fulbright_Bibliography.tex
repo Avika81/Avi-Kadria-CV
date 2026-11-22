@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+
+% Fulbright bibliography (1-3 pages): references relevant to the project statement
+% (Fulbright_Research_Plan.tex). Same look as the project statement.
+
+% ---------- Fonts & typography ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newpxtext,newpxmath}
+\usepackage[protrusion=true]{microtype}
+\linespread{1.04}
+
+% ---------- Page layout ----------
+\usepackage[a4paper,left=2.2cm,right=2.2cm,top=1.8cm,bottom=2cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+% ---------- Colours ----------
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{28,58,104}
+\definecolor{subtle}{RGB}{110,110,110}
+
+% ---------- Section headings ----------
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.2em}
+
+% ---------- Reference list ----------
+% One numbered list that continues across the topic sections
+\usepackage{enumitem}
+\newlist{refs}{enumerate}{1}
+\setlist[refs]{label={[\arabic*]},leftmargin=2.4em,itemsep=0.2em,parsep=0pt,topsep=0.3em,resume}
+\newcommand{\me}{\textbf{Avi Kadria}}
+
+% ---------- Header and footer ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\small\color{subtle}Avi Kadria -- Bibliography}
+\fancyfoot[C]{\small\color{subtle}\thepage}
+
+% ---------- Links ----------
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Bibliography -- Optimal Trade-offs for Distance Problems in Graphs},
+  pdfauthor={Avi Kadria}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ---------- Title block ----------
+{\Large\bfseries\color{accent}Bibliography}\par\vspace{0.2em}
+{\large Optimal Trade-offs for Distance Problems in Graphs}\par\vspace{0.4em}
+Avi Kadria, PhD candidate, Department of Computer Science, Bar-Ilan University\par
+{\small\color{subtle}References for the project statement, grouped by the topics of the research plan. My own papers are marked by my name in bold.}
+
+%-------------------------------------------------------------------------------
+\section{Distance Oracles, Spanners, and Routing}
+\begin{refs}[start=1]
+  \item Mikkel Thorup and Uri Zwick. \emph{Approximate Distance Oracles}. Journal of the ACM, 2005.
+  \item Mikkel Thorup and Uri Zwick. \emph{Compact Routing Schemes}. SPAA, 2001.
+  \item Liam Roditty, Mikkel Thorup, and Uri Zwick. \emph{Deterministic Constructions of Approximate Distance Oracles and Spanners}. ICALP, 2005.
+  \item Christian Wulff-Nilsen. \emph{Approximate Distance Oracles with Improved Preprocessing Time}. SODA, 2012.
+  \item Shiri Chechik. \emph{Approximate Distance Oracles with Constant Query Time}. STOC, 2014.
+  \item Mihai P\u{a}tra\c{s}cu and Liam Roditty. \emph{Distance Oracles beyond the Thorup--Zwick Bound}. SIAM Journal on Computing, 2014.
+  \item \me{} and Liam Roditty. \emph{Faster Algorithms for $(2k-1)$-Stretch Distance Oracles}. ICALP, 2026.
+  \item \me{} and Liam Roditty. \emph{New Approximate Distance Oracles and Their Applications}. ISAAC, 2025. Best Paper Award.
+  \item \me{} and Liam Roditty. \emph{Compact Routing Schemes in Undirected and Directed Graphs}. DISC, 2025.
+  \item Shiri Chechik, Gur Lifshitz, \me{}, and Liam Roditty. \emph{Reading between the Levels: New Tools for the Thorup--Zwick Hierarchy and Their Applications}. arXiv:2611.01297, 2026.
+\end{refs}
+
+%-------------------------------------------------------------------------------
+\section{Shortest Paths, Shortest Cycles, and Diameter}
+\begin{refs}
+  \item Edsger W.\ Dijkstra. \emph{A Note on Two Problems in Connexion with Graphs}. Numerische Mathematik, 1959.
+  \item Michael L.\ Fredman and Robert E.\ Tarjan. \emph{Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms}. Journal of the ACM, 1987.
+  \item Seth Pettie and Vijaya Ramachandran. \emph{A Shortest Path Algorithm for Real-Weighted Undirected Graphs}. SIAM Journal on Computing, 2005.
+  \item Ran Duan, Jiayi Mao, Xinkai Shu, and Longhui Yin. \emph{A Randomized Algorithm for Single-Source Shortest Path on Undirected Real-Weighted Graphs}. FOCS, 2023.
+  \item Ran Duan, Jiayi Mao, Xiao Mao, Xinkai Shu, and Longhui Yin. \emph{Breaking the Sorting Barrier for Directed Single-Source Shortest Paths}. STOC, 2025.
+  \item Ran Duan, Xiao Mao, Xinkai Shu, and Longhui Yin. \emph{A Faster Directed Single-Source Shortest Path Algorithm}. ICALP, 2026.
+  \item \me{} and Liam Roditty. \emph{A Faster Undirected Single-Source Shortest Path Algorithm}. SOFSEM, 2027 (accepted).
+  \item Mina Dalirrooyfard, Ce Jin, Virginia Vassilevska Williams, and Nicole Wein. \emph{Approximation Algorithms and Hardness for $n$-Pairs Shortest Paths and All-Nodes Shortest Cycles}. FOCS, 2022.
+  \item Shiri Chechik, Itay Hoch, and Gur Lifshitz. \emph{New Approximation Algorithms and Reductions for $n$-Pairs Shortest Paths and All-Nodes Shortest Cycles}. SODA, 2025.
+  \item \me{}, Liam Roditty, and Virginia Vassilevska Williams. \emph{Improved Approximation Algorithms for $n$-Pairs Shortest Paths}. ESA, 2026.
+  \item Alon Itai and Michael Rodeh. \emph{Finding a Minimum Circuit in a Graph}. SIAM Journal on Computing, 1978.
+  \item Liam Roditty and Virginia Vassilevska Williams. \emph{Subquadratic Time Approximation Algorithms for the Girth}. SODA, 2012.
+  \item \me{}, Liam Roditty, Aaron Sidford, Virginia Vassilevska Williams, and Uri Zwick. \emph{Algorithmic Trade-offs for Girth Approximation in Undirected Graphs}. SODA, 2022.
+  \item \me{}, Liam Roditty, Aaron Sidford, Virginia Vassilevska Williams, and Uri Zwick. \emph{Improved Girth Approximation in Weighted Undirected Graphs}. SIAM Journal on Computing, 2026. Conference version at SODA, 2023.
+  \item \me{}. \emph{Deterministic Girth Approximation in Weighted Undirected Graphs}. arXiv:2610.13452, 2026.
+  \item Oren Weimann and Raphael Yuster. \emph{Approximating the Diameter of Planar Graphs in Near Linear Time}. ACM Transactions on Algorithms, 2016.
+  \item Sergio Cabello. \emph{Subquadratic Algorithms for the Diameter and the Sum of Pairwise Distances in Planar Graphs}. ACM Transactions on Algorithms, 2019.
+  \item \me{}, Liam Roditty, Shinwoo An, and Wolfgang Mulzer. \emph{Near-Linear Almost Exact Diameter in Weighted Planar Digraphs}. Manuscript, 2026.
+\end{refs}
+
+%-------------------------------------------------------------------------------
+\section{Fine-Grained Complexity and Lower Bounds}
+\begin{refs}
+  \item Paul Erd\H{o}s. \emph{Extremal Problems in Graph Theory}. In Theory of Graphs and Its Applications (Proceedings of the Symposium in Smolenice), 1964.
+  \item Anka Gajentaan and Mark H.\ Overmars. \emph{On a Class of $O(n^2)$ Problems in Computational Geometry}. Computational Geometry, 1995.
+  \item Mihai P\u{a}tra\c{s}cu. \emph{Towards Polynomial Lower Bounds for Dynamic Problems}. STOC, 2010.
+  \item Virginia Vassilevska Williams and R.\ Ryan Williams. \emph{Subcubic Equivalences between Path, Matrix, and Triangle Problems}. Journal of the ACM, 2018.
+  \item Amir Abboud and Virginia Vassilevska Williams. \emph{Popular Conjectures Imply Strong Lower Bounds for Dynamic Problems}. FOCS, 2014.
+  \item Virginia Vassilevska Williams. \emph{On Some Fine-Grained Questions in Algorithms and Complexity}. Proceedings of the International Congress of Mathematicians, 2018.
+  \item Christian Sommer, Elad Verbin, and Wei Yu. \emph{Distance Oracles for Sparse Graphs}. FOCS, 2009.
+  \item Mihai P\u{a}tra\c{s}cu, Liam Roditty, and Mikkel Thorup. \emph{A New Infinity of Distance Oracles for Sparse Graphs}. FOCS, 2012.
+  \item \me{}, Liam Roditty, and Virginia Vassilevska Williams. \emph{Tighter Bounds for Weighted and Unweighted Shortest Cycle Approximation}. ESA, 2026.
+  \item \me{} and Liam Roditty. \emph{A Tight Space Lower Bound for Pivot-Based Distance Oracles}. arXiv:2610.29624, 2026.
+\end{refs}
+
+\end{document}
