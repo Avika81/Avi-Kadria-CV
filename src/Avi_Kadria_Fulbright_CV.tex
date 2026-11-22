@@ -1,0 +1,350 @@
+%-------------------------------------------------------------------------------
+% CONFIGURATIONS
+%-------------------------------------------------------------------------------
+% Same template as resume.tex; compile with xelatex (see compile.sh)
+\documentclass[11pt, a4paper]{russell}
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.2cm, footskip=.5cm}
+\fontdir[fonts/]
+\colorlet{russell}{russell-black}
+\setbool{acvSectionColorHighlight}{true}
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+\renewcommand{\acvSectionTopSkip}{1.5mm}
+
+% Keep the spacing between entries uniform instead of stretching it to fill pages
+\raggedbottom
+% Never leave a section title alone at the bottom of a page
+\usepackage{needspace}
+\pretocmd{\cvsection}{\needspace{5\baselineskip}}{}{}
+
+\hypersetup{pdftitle={Avi Kadria -- Curriculum Vitae},pdfauthor={Avi Kadria}}
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%-------------------------------------------------------------------------------
+\name{Avi}{Kadria}
+\address{Department of Computer Science, Bar-Ilan University, Ramat Gan, Israel}
+\mobile{+972586543987}
+\email{avi.kadria3@gmail.com}
+\extrainfo{\href{https://avika81.github.io/}{\faHome\acvHeaderIconSep\textcolor{russell-skyblue}{\underline{avika81.github.io}}}}
+\linkedin{linkedin.com/in/avi-kadria-a01080192/}
+\googlescholar{0aX5U2YAAAAJ}{Publications}
+
+%-------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%	Same look as the other CVs, but every entry keeps all authors, the
+%	proceedings details (series, volume, pages) and its DOI or arXiv number.
+%-------------------------------------------------------------------------------
+\addbibresource{cv/education/references.bib}
+
+% The SICOMP version is listed separately, so keep only the best paper note.
+\AtEveryBibitem{%
+  \clearname{editor}%
+  \iffieldequalstr{titleaddon}{Best Paper Award}{}{\clearfield{titleaddon}}}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{doi}{\href{https://doi.org/#1}{doi:#1}}
+
+\DeclareBibliographyDriver{inproceedings}{%
+  \raggedright%
+  \fontsize{9pt}{1em}\bodyfont%
+  \printfield{title}%
+  \newblock%
+  \printnames{author}%
+  \par%
+  \newblock%
+  {%
+    \fontsize{8pt}{1em}\bodyfontlight\color{graytext}%
+    \printfield{booktitle}%
+    \setunit{\addcomma\space}%
+    \printfield{series}%
+    \setunit{\addspace}%
+    \printfield{volume}%
+    \setunit{\addcomma\space}%
+    \printfield{pages}%
+    \setunit{\addcomma\space}%
+    \printfield{year}%
+    \setunit{\addcomma\space}%
+    \printfield{note}%
+    \setunit{\addcomma\space}%
+    \printfield{doi}%
+    \newunit%
+  }
+  \par\vspace{0.3\baselineskip}
+}
+
+\DeclareBibliographyDriver{article}{%
+  \raggedright%
+  \fontsize{9pt}{1em}\bodyfont%
+  \printfield{title}%
+  \newblock%
+  \printnames{author}%
+  \par%
+  \newblock%
+  {%
+    \fontsize{8pt}{1em}\bodyfontlight\color{graytext}%
+    \printfield{journaltitle}%
+    \setunit{\addspace}%
+    \printfield{volume}%
+    \iffieldundef{number}{}{(\printfield{number})}%
+    \setunit{\addcomma\space}%
+    \printfield{pages}%
+    \setunit{\addcomma\space}%
+    \printfield{year}%
+    \setunit{\addcomma\space}%
+    \printfield{doi}%
+    \setunit{\addperiod\space}%
+    \printfield{addendum}%
+    \newunit%
+  }
+  \par\vspace{0.3\baselineskip}
+}
+
+% Wider date column than russell.cls, so that a range of years fits on one line
+\renewenvironment{cvhonors}{%
+  \vspace{\acvSectionContentTopSkip}
+  \vspace{-2mm}
+  \begin{center}
+    \setlength\tabcolsep{0pt}
+    \setlength{\extrarowheight}{0pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} C{1.8cm} L{\textwidth - 4.8cm} R{3.0cm}}
+}{%
+    \end{tabular*}
+  \end{center}
+}
+
+% An entry with no description lines (\cventry leaves an empty row in that case)
+% Usage: \cvbriefentry{<position>}{<title>}{<location>}{<date>}
+\newcommand*{\cvbriefentry}[4]{%
+  \vspace{-2.0mm}
+  \setlength\tabcolsep{0pt}
+  \setlength{\extrarowheight}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+    \entrytitlestyle{#2} & \entrylocationstyle{#3} \\
+    \entrypositionstyle{#1} & \entrydatestyle{#4} \\
+  \end{tabular*}\par
+  \vspace{2.5mm}
+}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+\makecvheader
+\makecvfooter
+  {\today}
+  {}
+  {\thepage}
+
+%-------------------------------------------------------------------------------
+\cvsection{Education}
+\begin{cventries}
+  \cventry
+    {PhD Candidate in Computer Science}
+    {Bar-Ilan University}
+    {Ramat Gan, Israel}
+    {Oct 2023 - Present}
+    {
+      \begin{cvitems}
+        \item {Advisor: Liam Roditty.}
+        \item {Research in \textbf{graph algorithms and fine-grained complexity}, focusing on shortest paths, distance oracles, routing, girth, and diameter.}
+      \end{cvitems}
+    }
+
+  \cventry
+    {MSc in Computer Science}
+    {Bar-Ilan University}
+    {Ramat Gan, Israel}
+    {Oct 2017 - Mar 2023}
+    {
+      \begin{cvitems}
+        \item {Graduated with a \textbf{GPA of 97/100}.}
+        \item {Thesis on algorithms for approximating the length of the shortest cycle in a graph (\textbf{girth}).}
+      \end{cvitems}
+    }
+
+  \cventry
+    {BSc in Computer Science and Pure Mathematics}
+    {Bar-Ilan University}
+    {Ramat Gan, Israel}
+    {Jul 2015 - Aug 2018}
+    {
+      \begin{cvitems}
+        \item {Graduated \textbf{with honors at age 17}, while attending high school.}
+      \end{cvitems}
+    }
+\end{cventries}
+
+%-------------------------------------------------------------------------------
+\cvsection{Professional Positions}
+\begin{cventries}
+  \cventry
+    {Research and Development Team Lead}
+    {Unit 8200, Israel Defense Forces}
+    {Tel Aviv, Israel}
+    {May 2022 - May 2024}
+    {
+      \begin{cvitems}
+        \item {Built a new \textbf{cybersecurity R\&D team} from the ground up and led it for two years.}
+        \item {Led projects that spanned several teams across the unit.}
+        \item {Designed the team's training program and mentored new R\&D staff.}
+      \end{cvitems}
+    }
+
+  \cventry
+    {Recruitment Officer}
+    {Unit 8200, Israel Defense Forces}
+    {Tel Aviv, Israel}
+    {Aug 2021 - May 2022}
+    {
+      \begin{cvitems}
+        \item {Ran recruitment for three of the unit's elite technical programs: rebuilt the selection process and conducted \textbf{over 500 interviews}.}
+      \end{cvitems}
+    }
+
+  \cventry
+    {Research and Development Engineer}
+    {Unit 8200, Israel Defense Forces}
+    {Tel Aviv, Israel}
+    {Feb 2019 - Aug 2021}
+    {
+      \begin{cvitems}
+        \item {Developed cybersecurity systems for operations in Windows environments and large networks.}
+      \end{cvitems}
+    }
+
+  \cventry
+    {Algorithms Engineer}
+    {D.S.E.}
+    {United States}
+    {May 2018 - Feb 2019}
+    {
+      \begin{cvitems}
+        \item {Used linear programming to develop employee scheduling algorithms.}
+      \end{cvitems}
+    }
+\end{cventries}
+
+%-------------------------------------------------------------------------------
+\cvsection{Courses Taught and Services to Students}
+\begin{cventries}
+  \cventry
+    {Course Instructor}
+    {Bar-Ilan University}
+    {Ramat Gan, Israel}
+    {2025 - 2026}
+    {
+      \begin{cvitems}
+        \item {Taught the course \emph{Practical Introduction to Cybersecurity and Capture the Flag (CTF)}.}
+      \end{cvitems}
+    }
+
+  \cventry
+    {Teaching Assistant}
+    {Bar-Ilan University}
+    {Ramat Gan, Israel}
+    {Jul 2018 - Feb 2019, Oct 2024 - Present}
+    {
+      \begin{cvitems}
+        \item {Taught the recitation sessions in Algorithms I, Introduction to Computer Science, Computer Structure, Probability, Calculus I, and Discrete Mathematics.}
+        \item {Designed assignments, supervised their grading, and wrote and graded exams.}
+        \item {Gave private lessons to students in mathematics and computer science courses.}
+      \end{cvitems}
+    }
+
+\end{cventries}
+
+%-------------------------------------------------------------------------------
+\cvsection{Publications}
+\begin{refsection}
+  \nocite{KadriaR26sssp,KadriaRW26esaNPSP,KadriaRW26esaCycle,KadriaRSWZ26sicomp,
+    DBLP:conf/icalp/KadriaR26,DBLP:conf/isaac/KadriaR25,DBLP:conf/wdag/KadriaR25,
+    DBLP:conf/soda/KadriaRSWZ23,DBLP:conf/soda/KadriaRSWZ22}
+  \printbibliography[heading=none]
+\end{refsection}
+
+%-------------------------------------------------------------------------------
+\cvsection{Preprints}
+\begin{refsection}
+  \nocite{KadriaRAM26planar,ChechikKLR26routing,ChechikLKR26levels,KadriaR26spaceLB,Kadria26deterministic}
+  \printbibliography[heading=none]
+\end{refsection}
+
+%-------------------------------------------------------------------------------
+\cvsection{Other Professional Activities}
+\begin{cvskills}
+  \cvskill
+    {Talks}
+    {Presented my papers at SODA 2022, SODA 2023, DISC 2025, ISAAC 2025, ICALP 2026, and ESA 2026.}
+  \cvskill
+    {Seminars}
+    {Talks on my research at the University of Haifa, Ben-Gurion University, the Weizmann Institute of Science, Tel Aviv University, and Bar-Ilan University.}
+  \cvskill
+    {Refereeing}
+    {Reviewed papers for SODA, STOC, ICALP, ESA, STACS, and SOFSEM, and for \emph{SIAM Journal on Computing}.}
+\end{cvskills}
+
+%-------------------------------------------------------------------------------
+\cvsection{Honors, Awards, and Fellowships}
+\begin{cvhonors}
+  \cvhonor
+    {Rector's Award for Outstanding Students}
+    {Bar-Ilan University}
+    {Israel}
+    {2026}
+  \cvhonor
+    {Feder Family Award for Best Student Work in Communications, 2nd place}
+    {for \emph{Compact Routing Schemes in Undirected and Directed Graphs}}
+    {Israel}
+    {2026}
+  \cvhonor
+    {Clore Fellowship}
+    {Clore Israel Foundation}
+    {Israel}
+    {2025}
+  \cvhonor
+    {Best Paper Award, ISAAC 2025}
+    {for \emph{New Approximate Distance Oracles and Their Applications}}
+    {Taiwan}
+    {2025}
+  \cvhonor
+    {President Scholarship}
+    {Bar-Ilan University}
+    {Israel}
+    {2024}
+  \cvhonor
+    {Nadav Scholarship for research excellence}
+    {Bar-Ilan University}
+    {Israel}
+    {2022}
+\end{cvhonors}
+
+%-------------------------------------------------------------------------------
+\cvsection{Community Service}
+\begin{cvhonors}
+  \cvhonor
+    {Active military reserve service}
+    {Israel Defense Forces}
+    {Israel}
+    {2024--2026}
+  \cvhonor
+    {Student Council}
+    {High school}
+    {Tel Aviv}
+    {2018}
+  \cvhonor
+    {Tutoring immigrant students in Hebrew, mathematics, and science}
+    {High school}
+    {Tel Aviv}
+    {2016}
+\end{cvhonors}
+
+%-------------------------------------------------------------------------------
+\cvsection{Languages and Interests}
+\begin{cvskills}
+  \cvskill
+    {Languages}
+    {Hebrew (native), English (fluent), French (basic).}
+  \cvskill
+    {Bughouse}
+    {Israeli champion in 2018, 2024, and 2025. Third place at the 2022 World Championship.}
+\end{cvskills}
+
+\end{document}

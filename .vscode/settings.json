@@ -1,0 +1,4 @@
+{
+  // Keep LaTeX Workshop's build files out of src/ (compile.sh uses the same folder)
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build"
+}

@@ -1,3 +1,7 @@
+# LaTeX build output (see compile.sh)
+build/
+
+# Build files from compiling in src/ directly instead of through compile.sh
 *.log
 *.aux
 *.bcf
@@ -7,4 +11,6 @@
 *.fls
 *.fdb_latexmk
 *.xdv
+*.out
 *.gz
+src/**/*.pdf

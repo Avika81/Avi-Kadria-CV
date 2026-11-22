@@ -793,7 +793,7 @@
 
  % Customized format, based on Fancy CV template created by Adrien Friggeri
  \DeclareFieldFormat[article]{title}{#1\par}
- \DeclareFieldFormat[inproceedings]{title}{#1\par}
+ \DeclareFieldFormat[inproceedings]{title}{#1\iffieldundef{titleaddon}{}{ -- \textbf{\thefield{titleaddon}}}\par}
  \DeclareFieldFormat[misc]{title}{#1\par}
  \DeclareFieldFormat[report]{title}{#1\par}
  \DeclareFieldFormat[incollection]{title}{#1\par}
