@@ -9,13 +9,15 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$ROOT/build"
 cd "$ROOT/src"
 
-# The CVs use russell.cls, which needs xelatex
+# The CVs use russell.cls, which needs xelatex; the Fulbright project statement
+# needs xelatex for Times New Roman
 latexmk -xelatex -interaction=nonstopmode -outdir="$BUILD" \
-  resume.tex resume_no_publications.tex publications.tex Avi_Kadria_Fulbright_CV.tex
+  resume.tex resume_no_publications.tex publications.tex Avi_Kadria_Fulbright_CV.tex \
+  Fulbright_Research_Plan.tex
 
-# The cover letter and research plan are plain pdflatex documents
+# The cover letter, research plan, and Fulbright bibliography are plain pdflatex documents
 latexmk -pdf -interaction=nonstopmode -outdir="$BUILD" \
-  "Cover Letter.tex" "Research Plan.tex" Fulbright_Research_Plan.tex Fulbright_Bibliography.tex
+  "Cover Letter.tex" "Research Plan.tex" Fulbright_Bibliography.tex
 
 cp "$BUILD/resume.pdf"                  "$ROOT/Avi_Kadria_CV.pdf"
 cp "$BUILD/resume_no_publications.pdf"  "$ROOT/Avi_Kadria_CV_No_Publications.pdf"

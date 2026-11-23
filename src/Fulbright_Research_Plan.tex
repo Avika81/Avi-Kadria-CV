@@ -1,43 +1,53 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 
-% Fulbright project statement (1700-2000 words, at most 5 pages).
-% Same look as "Research Plan.tex".
+% Fulbright project statement, following the Fulbright Israel format:
+%   - 1700-2000 words, at most 5 pages
+%   - Times New Roman 12, line spacing 1.15, a tab at the start of each paragraph
+%   - name, country, and project title at the top of page one;
+%     name and country at the top of each subsequent page
+%   - the required headings, in the required order
+% Compile with xelatex (see compile.sh).
 
-% ---------- Fonts & typography ----------
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{newpxtext,newpxmath}
+% ---------- Fonts ----------
+% Times New Roman when available (system font, or the Windows font folder under WSL);
+% otherwise TeX Gyre Termes, a Times clone. Math uses TeX Gyre Termes Math.
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\IfFileExists{/mnt/c/Windows/Fonts/times.ttf}
+    {\setmainfont{times.ttf}[Path=/mnt/c/Windows/Fonts/,
+      BoldFont=timesbd.ttf, ItalicFont=timesi.ttf, BoldItalicFont=timesbi.ttf]}
+    {\setmainfont{TeX Gyre Termes}}}
 \usepackage[protrusion=true]{microtype}
-\linespread{1.04}
 
 % ---------- Page layout ----------
-\usepackage[a4paper,left=2.2cm,right=2.2cm,top=1.8cm,bottom=2cm]{geometry}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}  % one tab
+\setlength{\parskip}{0pt}
 
-% ---------- Colours ----------
-\usepackage{xcolor}
-\definecolor{accent}{RGB}{28,58,104}
-\definecolor{subtle}{RGB}{110,110,110}
+% ---------- Section headings: bold, unnumbered, as in the instructions ----------
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.2em}
 
 % ---------- Lists ----------
 \usepackage{enumitem}
-\setlist[itemize]{leftmargin=1.2em,topsep=0.2em,itemsep=0.25em,parsep=0pt}
-
-% ---------- Section headings ----------
-\usepackage{titlesec}
-\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.5em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{0.9em}{0.2em}
-\titlespacing*{\subsection}{0pt}{0.6em}{0.1em}
+\setlist[enumerate]{leftmargin=2.2em,topsep=0.1em,itemsep=0pt,parsep=0pt}
 
 % ---------- Header and footer ----------
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyhead[R]{\small\color{subtle}Avi Kadria -- Project Statement}
-\fancyfoot[C]{\small\color{subtle}\thepage}
+\setlength{\headheight}{14.5pt}
+\fancyhead[L]{Avi Kadria, Israel}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\thepage}}
 
 % ---------- Links ----------
 \usepackage[hidelinks]{hyperref}
@@ -47,89 +57,105 @@
 }
 
 \begin{document}
-\thispagestyle{empty}
+\thispagestyle{firstpage}
 
-% ---------- Title block ----------
-{\Large\bfseries\color{accent}Project Statement}\par\vspace{0.2em}
-{\large Optimal Trade-offs for Distance Problems in Graphs}\par\vspace{0.4em}
-Avi Kadria, PhD candidate, Department of Computer Science, Bar-Ilan University\\
-{\small\color{subtle}\href{mailto:avi.kadria3@gmail.com}{avi.kadria3@gmail.com}
-\quad\textbar\quad\href{https://avika81.github.io/}{avika81.github.io}}
-\vspace{0.3em}
+% ---------- Name, country, and project title ----------
+\noindent\textbf{Name:} Avi Kadria\\
+\textbf{Country:} Israel\\
+\textbf{Project Title:} Optimal Trade-offs for Distance Problems in Graphs
+\vspace{0.6em}
 
-%-------------------------------------------------------------------------------
-\section{Purpose of the Project}
-
-Computing distances in a network is one of the most basic tasks in computer science. Navigation systems compute shortest routes in road networks, communication networks route messages between computers, and many algorithms in other fields use distance computations as a building block. On small networks these tasks are easy. On networks with billions of connections, three resources compete: the running time of the algorithm, the memory it uses, and the accuracy of its answer. Improving one of them usually costs another. A \emph{distance oracle}, for example, is a compact data structure that answers distance queries almost instantly, at the price of returning distances that may be larger than the true ones by a bounded factor. Routing schemes face a similar trade-off: each router in a network stores a small table, and the question is how short the routes can be given the size of these tables.
-
-My research asks what the best possible trade-offs are. I approach this question from two sides. On the algorithmic side, I design faster algorithms for shortest paths, distance oracles, routing schemes, and shortest cycles. On the lower-bound side, I prove that certain improvements are impossible, either in a precise model of computation or under standard hypotheses of \emph{fine-grained complexity}, the area that explains why many basic problems resist faster algorithms. A problem is fully understood only when the two sides meet.
-
-I propose a two-year postdoctoral project in the United States that aims to close the remaining gaps for several central distance problems. The United States is home to the largest community working on graph algorithms and fine-grained complexity, and two of my long-term collaborators are there. Working inside this community will let me pursue questions that are hard to attack from a distance, and bring the resulting knowledge and connections back to Israel.
+Computing distances in networks is one of the most basic tasks in computer science, and on networks with billions of connections it forces a trade-off between running time, memory, and accuracy. I propose a postdoctoral project in the United States that aims to determine the best possible trade-offs for several central distance problems, by designing faster algorithms and by proving lower bounds that show which improvements are impossible. The project builds on my PhD results and on my long-term collaboration with researchers at Stanford University and MIT.
 
 %-------------------------------------------------------------------------------
-\section{Background and Preparation}
+\section*{Previous Research}
 
-I am a PhD candidate at Bar-Ilan University, advised by Liam Roditty. My papers have appeared at SODA, ICALP, ESA, ISAAC, and DISC, and in the \emph{SIAM Journal on Computing}, and our ISAAC 2025 paper on approximate distance oracles received the Best Paper Award. In 2025, I was awarded the Clore Fellowship for outstanding PhD students. Several of my results improve the state of the art on well-studied problems:
-\begin{itemize}
-  \item \textbf{Distance oracles.} With Roditty, I gave the first improvement on the construction time of the classical Thorup--Zwick distance oracles for graphs that are not sparse, resolving an open problem of Wulff-Nilsen. This work appeared at ICALP 2026.
-  \item \textbf{Shortest paths.} We gave a faster algorithm for computing shortest paths from a single source in weighted undirected graphs, the first improvement since the 2023 breakthrough of Duan, Mao, Shu, and Yin. This work was accepted to SOFSEM 2027.
-  \item \textbf{Many shortest paths at once.} In the $n$-Pairs Shortest Paths problem, the goal is to approximate the distances between $n$ given pairs of vertices. We introduced the \emph{heavy-edge} technique for this problem and answered an open question of Chechik, Hoch, and Lifshitz. This work appeared at ESA 2026.
-  \item \textbf{Lower bounds.} We proved a tight space lower bound for a broad class of distance oracles on sparse graphs. In a second ESA 2026 paper, we proved new lower bounds for approximating the \emph{girth} of a graph, the length of its shortest cycle.
-\end{itemize}
-My collaborators include Aaron Sidford (Stanford University) and Virginia Vassilevska Williams (MIT) in the United States, Shiri Chechik and Uri Zwick in Israel, and Wolfgang Mulzer in Germany. Before returning to full-time research, I served for five years in Unit 8200, where I founded and led a cybersecurity research and development team. There I learned to run long projects, to mentor new team members, and to work with people from different fields.
+I am a PhD candidate in Computer Science at Bar-Ilan University, advised by Prof.\ Liam Roditty. I study how quickly, and with how much memory, distances in a graph can be computed or approximated. Exact answers are often too expensive on large networks, so a central object of my work is the \emph{distance oracle}, a compact data structure that answers distance queries almost instantly, at the price of returning distances that may be larger than the true ones by a bounded factor, called the \emph{stretch}. My papers have appeared at SODA, ICALP, ESA, ISAAC, and DISC, and in the \emph{SIAM Journal on Computing}, and in 2025 I was awarded the Clore Fellowship for outstanding PhD students. My main PhD results are:
 
-%-------------------------------------------------------------------------------
-\section{Research Plan}
+\textbf{Distance oracles.} With Roditty, I gave the first improvement on the construction time of the classical Thorup--Zwick distance oracles for graphs that are not sparse, resolving an open problem of Wulff-Nilsen (ICALP 2026). Our paper on new distance oracles received the Best Paper Award at ISAAC 2025, and our DISC 2025 paper gave new compact routing schemes, in which each router in a network stores a small table.
 
-The project has two connected directions. The first designs faster algorithms; the second proves that some improvements are impossible. Each direction guides the other: a new algorithm shows which hardness arguments cannot work, and a lower bound shows which techniques cannot succeed. Beyond individual results, I aim to develop reusable tools, like the heavy-edge technique and the hierarchy of parameterized oracles, that explain why particular bounds arise and when they can be beaten.
+\textbf{Shortest paths.} We gave a faster algorithm for computing shortest paths from a single source in weighted undirected graphs, the first improvement since the 2023 breakthrough of Duan, Mao, Shu, and Yin (SOFSEM 2027).
 
-\subsection*{Direction 1: Faster Algorithms for Distance Problems}
+\textbf{Many shortest paths at once.} In the $n$-Pairs Shortest Paths problem, the goal is to approximate the distances between $n$ given pairs of vertices. With Roditty and Virginia Vassilevska Williams, I introduced the \emph{heavy-edge} technique for this problem and answered an open question of Chechik, Hoch, and Lifshitz (ESA 2026).
 
-\begin{itemize}
-  \item \textbf{Constructing distance oracles.} Thorup and Zwick showed that a graph with $n$ vertices can be compressed into an oracle of size $O(kn^{1+1/k})$ with \emph{stretch} $2k-1$, meaning that every returned distance is at most $2k-1$ times the true one. This size is believed to be optimal, but how fast such an oracle can be \emph{built} is still open. Wulff-Nilsen asked whether near-linear construction time is possible. Our ICALP 2026 result gave the first subquadratic construction for $2<k<6$ and extended the range of graph densities where near-linear time is achievable. I aim to close the remaining gap by refining the sampling and exploration techniques behind our hierarchy of parameterized oracles.
-  \item \textbf{Single-source shortest paths.} Di\kern0pt jkstra's algorithm from 1959 visits the vertices in sorted order of distance, and sorting was long seen as a barrier for this problem. Duan et al.\ broke this barrier, and our algorithm shows that their $O(m\sqrt{\log n\log\log n})$ bound is not the limit either. I aim to determine the true complexity of the problem in the comparison-addition model, where an algorithm may only compare and add edge weights, and whether our improvement extends to directed graphs, where Duan et al.\ (ICALP 2026) recently matched the undirected bound.
-  \item \textbf{Derandomization.} Most fast distance algorithms rely on random sampling, so they may fail with small probability. My deterministic algorithm for approximating the girth matches the randomized bounds through a new way to truncate the Thorup--Zwick hierarchy. I plan to apply this idea to distance oracles, spanners (sparse subgraphs that approximately preserve distances), and $n$-Pairs Shortest Paths.
-  \item \textbf{Geometry and graph structure.} Many real networks, such as road networks, have geometric structure. In ongoing work on weighted directed planar graphs, we reduce $(1+\varepsilon)$-approximate diameter to geometric range queries and obtain near-linear time. I plan to extend this approach to other distance problems on structured graph classes.
-\end{itemize}
+\textbf{Lower bounds.} We proved new lower bounds for approximating the \emph{girth} of a graph, the length of its shortest cycle (ESA 2026), and a tight space lower bound for a broad class of distance oracles on sparse graphs.
 
-\subsection*{Direction 2: Lower Bounds and Structural Barriers}
-
-\begin{itemize}
-  \item \textbf{Beyond restricted models.} For sparse graphs, the classical space lower bound for distance oracles gives nothing beyond the size of the graph itself. We proved that every pivot-based oracle with stretch $k$ needs $\tilde\Omega(m^{1+2/(k+1)})$ space on sparse graphs with $m$ edges. The bound is tight, and the pivot-based model captures all state-of-the-art oracles with near-constant query time. I plan to extend space lower bounds from this model toward general oracles for sparse graphs, a central open question in the area.
-  \item \textbf{Conditional lower bounds.} A conditional lower bound shows that a problem cannot be solved faster unless a well-studied problem, such as 3SUM or All-Pairs Shortest Paths, can be solved faster too. Using these and related hypotheses, I plan to prove lower bounds for approximating the girth and for $n$-Pairs Shortest Paths, and to determine how the hardness depends on the density of the graph and on the approximation factor.
-\end{itemize}
+During my MSc, I worked with Roditty, Aaron Sidford (Stanford), Vassilevska Williams (MIT), and Uri Zwick on approximating the girth, leading to two SODA papers and a \emph{SIAM Journal on Computing} article.
 
 %-------------------------------------------------------------------------------
-\section{Why the United States}
+\section*{Postdoctoral Research}
 
-Much of fine-grained complexity was developed at American universities, and research groups in the United States lead much of the current work on graph algorithms. The main conferences of the field, STOC, FOCS, and SODA, are usually held in North America, and research programs such as those at the Simons Institute for the Theory of Computing bring researchers in the area together for extended periods.
+My postdoctoral research asks what the best possible trade-offs are for central distance problems. A problem is fully understood only when an algorithm and a lower bound meet, so the project has two connected directions: faster algorithms, and proofs that certain improvements are impossible, either in a precise model of computation or under standard hypotheses of \emph{fine-grained complexity}, the area that explains why many basic problems resist faster algorithms~[32, 34].
+
+Thorup and Zwick~[1] showed that a graph with $n$ vertices can be compressed into an oracle of size $O(kn^{1+1/k})$ with stretch $2k-1$. This size is believed to be optimal, but how fast such an oracle can be \emph{built} is still open: Wulff-Nilsen~[4] asked whether near-linear construction time is possible, and our result~[7] gave the first subquadratic construction for $2<k<6$. Sparse graphs are less understood: Pătraşcu, Roditty, and Thorup~[6, 36] found trade-offs beyond the Thorup--Zwick bound, and the classical space lower bound says nothing beyond the size of the graph itself. Stronger space lower bounds for sparse graphs are a central open question~[35].
+
+For single-source shortest paths, Dijkstra's algorithm~[11] visits the vertices in sorted order of distance, and sorting was long seen as a barrier. Duan et al.\ broke this barrier in undirected~[14] and directed~[15, 16] graphs, and our algorithm~[17] shows that their undirected bound is not the limit either. For $n$-Pairs Shortest Paths and for approximating the girth, the best algorithms~[19, 20, 23] and the best conditional lower bounds~[18, 37] are still far apart.
+
+%-------------------------------------------------------------------------------
+\section*{Objectives}
+
+The project has five aims:
+\begin{enumerate}
+  \item Construct $(2k-1)$-stretch distance oracles in near-linear time for every $k$, or show which values of $k$ require more time.
+  \item Determine the complexity of single-source shortest paths in undirected and directed graphs, in the comparison-addition model, where an algorithm may only compare and add edge weights.
+  \item Derandomize the fastest algorithms for distance oracles, spanners (sparse subgraphs that approximately preserve distances), and $n$-Pairs Shortest Paths.
+  \item Extend space lower bounds from restricted models toward general distance oracles for sparse graphs.
+  \item Prove conditional lower bounds for girth approximation and $n$-Pairs Shortest Paths that match the best known algorithms.
+\end{enumerate}
+
+%-------------------------------------------------------------------------------
+\section*{Methodology}
+
+The research is theoretical: every result is an algorithm or a lower bound established by mathematical proof, with no experiments. It is quantitative in the sense that each result is a precise bound on running time, space, or stretch. The work follows the standard method of theoretical computer science: studying the known algorithms and barriers, formulating conjectures, and proving or refuting them, mostly in long discussions with collaborators. The two directions guide each other: a new algorithm shows which hardness arguments cannot work, and a lower bound shows which techniques cannot succeed.
+
+\textbf{Algorithms (Aims 1--3).} For the construction of distance oracles, I will refine the sampling and exploration techniques behind our hierarchy of parameterized oracles~[7, 8, 10]. For shortest paths, I will study whether the ideas of our undirected algorithm~[17] extend to directed graphs, where Duan et al.~[16] recently matched the undirected bound. Most fast distance algorithms rely on random sampling and may fail with small probability. My deterministic girth algorithm~[25] matches the randomized bounds through a new way to truncate the Thorup--Zwick hierarchy, and I will apply this idea to distance oracles, spanners~[3], and $n$-Pairs Shortest Paths~[20].
+
+\textbf{Lower bounds (Aims 4--5).} We proved that every pivot-based oracle with stretch $k$ needs $\tilde\Omega(m^{1+2/(k+1)})$ space on sparse graphs with $m$ edges~[38]. The bound is tight, and the pivot-based model captures all state-of-the-art oracles with near-constant query time. I will identify which assumptions of this model the proof relies on, and extend it to broader classes of oracles. A \emph{conditional} lower bound shows that a problem cannot be solved faster unless a well-studied problem, such as 3SUM~[30] or All-Pairs Shortest Paths~[32], can be solved faster too. I will prove such bounds and determine how the hardness depends on the density of the graph and on the approximation factor.
+
+%-------------------------------------------------------------------------------
+\section*{Significance}
+
+\textbf{For the field.} Distance problems are among the most studied problems in algorithms, and their solutions are building blocks in many other areas. Matching upper and lower bounds would settle long-standing questions, such as the construction time of distance oracles, and would show which research directions can still succeed.
+
+\textbf{For Israel and my home institution.} After the fellowship, I plan to continue my academic career in Israel, bring back the collaborations developed in the United States, connect them with the algorithms group at Bar-Ilan University, and use them to train Israeli students in algorithms and fine-grained complexity.
+
+\textbf{For my teaching and professional development.} At Bar-Ilan University, I taught recitation sessions in six undergraduate courses and a course on practical cybersecurity, and in Unit 8200 I founded and led a research and development team and built its training program. In the host group, I will learn how American groups run seminars, reading groups, and student mentoring, and bring these practices to my own advising. The lecture notes written during the project can form the basis of a graduate course on fine-grained complexity and distance problems. My own path was not a standard one: I completed my BSc while still in high school, and spent five years in the army before returning to full-time research. I want to encourage students with unusual backgrounds, in both countries, to consider a research career, and Israeli students to spend time abroad and bring their experience home.
+
+\textbf{For mutual understanding.} During the fellowship, I plan to mentor students in the host group, give talks at American universities on research done in Israel, and connect American and Israeli researchers who work on related problems. Outside the university, I plan to join the local chess community. I am a three-time Israeli champion in bughouse chess, and chess has always connected me with people far from my own field.
+
+%-------------------------------------------------------------------------------
+\section*{Evaluation and Dissemination}
+
+The results will be evaluated through peer review at the leading venues in theoretical computer science (STOC, FOCS, SODA, and ICALP) and in journals such as the \emph{SIAM Journal on Computing} and the \emph{Journal of the ACM}. Concretely, success would mean results such as a near-linear construction of distance oracles for every stretch, a space lower bound for general oracles on sparse graphs, or conditional lower bounds that match the best known algorithms for approximating the girth. All papers will be freely available on arXiv and on my website. I will present the results at the main conferences of the field and at universities in the United States and in Israel, and the lecture notes will make the new techniques accessible to students.
+
+%-------------------------------------------------------------------------------
+\section*{Justification for Residence in the United States for the Proposed Project}
+
+Much of fine-grained complexity was developed at American universities, and research groups in the United States lead much of the current work on graph algorithms. The main conferences of the field, STOC, FOCS, and SODA, are usually held in North America, and programs such as those at the Simons Institute for the Theory of Computing bring researchers in the area together for extended periods.
 % If a host is confirmed, add a sentence here naming the host researcher and institution, and why their group fits the project.
 
-My collaboration with Aaron Sidford and Virginia Vassilevska Williams started during my MSc and led to two SODA papers and a SIAM Journal on Computing article on approximating the shortest cycle. That work was done remotely. Research of this kind depends on long discussions at the whiteboard, and many of the questions in Direction 2 come from the fine-grained complexity community in which they work. Being part of an American research group day to day, with its seminars, reading groups, and students, would let me take on harder problems than remote collaboration allows.
+My collaboration with Aaron Sidford and Virginia Vassilevska Williams started during my MSc and continues today, but it has been carried out remotely. Research of this kind depends on long discussions at the whiteboard, and the lower-bound aims come from the fine-grained complexity community in which they work. Being part of an American research group day to day, with its seminars, reading groups, and students, would let me take on harder problems than remote collaboration allows.
 
-The exchange also runs the other way. Israel has a strong tradition in distance oracles and spanners, built by researchers such as Roditty, Zwick, and Chechik, and I would bring its techniques, including the ones developed in my PhD, into an American group. Combining these algorithmic methods with the hardness techniques of the American fine-grained complexity community is at the core of the project.
-
-%-------------------------------------------------------------------------------
-\section{Timeline}
-
-\begin{itemize}
-  \item \textbf{Months 1--6.} Join the host group and start joint projects on the construction time of distance oracles and on space lower bounds for general oracles. Complete ongoing projects, such as our work on planar diameter, for publication.
-  \item \textbf{Months 7--12.} Study the complexity of single-source shortest paths, focusing on directed graphs. Submit the first results to STOC, FOCS, or SODA.
-  \item \textbf{Months 13--18.} Apply the derandomization technique to distance oracles, spanners, and $n$-Pairs Shortest Paths. Continue the work on space lower bounds.
-  \item \textbf{Months 19--24.} Prove conditional lower bounds for girth approximation and $n$-Pairs Shortest Paths. Write lecture notes on the techniques developed during the project, present the results at American and Israeli universities, and prepare for the return to Israel.
-\end{itemize}
-Throughout both years, I will present at the main conferences of the field and take part in the seminars and reading groups of the host institution.
+The exchange also runs the other way. Israel has a strong tradition in distance oracles and spanners, built by researchers such as Roditty, Zwick, and Chechik, and I will bring its techniques, including those developed in my PhD, to the host group. Combining these algorithmic methods with the hardness techniques of the American fine-grained complexity community is at the core of the project.
 
 %-------------------------------------------------------------------------------
-\section{Expected Outcomes and Dissemination}
+\section*{Duration}
 
-I expect the project to produce papers at the leading venues in theoretical computer science (STOC, FOCS, SODA, and ICALP) and in journals such as the \emph{SIAM Journal on Computing} and the \emph{Journal of the ACM}. All papers will be posted on arXiv and on my website, so that they are freely available. Concretely, success would mean results such as a near-linear construction of distance oracles for every stretch, a space lower bound for general oracles on sparse graphs, or conditional lower bounds that match the best known algorithms for approximating the shortest cycle. Beyond papers, the lecture notes from the final months will make the new techniques accessible to students and other researchers.
+The plan below covers one year. The collaborations and directions it starts will continue beyond it.
+
+\textbf{Months 1--3.} Join the host group and start joint projects on the construction time of distance oracles (Aim~1) and on space lower bounds for general oracles (Aim~4). Complete ongoing projects, such as our work on the diameter of planar graphs~[28], for publication.
+
+\textbf{Months 4--6.} Study single-source shortest paths in directed graphs (Aim~2), and apply the derandomization technique to distance oracles and spanners (Aim~3).
+
+\textbf{Months 7--9.} Prove conditional lower bounds for girth approximation and $n$-Pairs Shortest Paths (Aim~5). Submit the first results to STOC, FOCS, or SODA.
+
+\textbf{Months 10--12.} Write up the results and the lecture notes, and present them at American and Israeli universities.
+
+Each aim builds on existing results and techniques, so progress on every aim is realistic within the year, and each yields publishable intermediate results.
 
 %-------------------------------------------------------------------------------
-\section{Contribution to Israel and to Mutual Understanding}
+\section*{Other}
 
-After the fellowship, I plan to continue my academic career in Israel. I will bring back the collaborations and research directions developed in the United States and use them to train students in algorithms and fine-grained complexity. I will also share with Israeli students what I learn about the American research system, and encourage them to spend time abroad and bring their experience home, as I plan to do. Teaching and mentoring are already an important part of my work: I taught recitation sessions in six undergraduate courses at Bar-Ilan University and taught a course on practical cybersecurity, and in Unit 8200 I built a team's training program and mentored new members. My own path was not a standard one: I completed my BSc while still in high school, and spent five years in the army before returning to full-time research. I know how much a good mentor can change such a path, and I want to encourage students with unusual backgrounds, in both countries, to consider a research career.
-
-During the fellowship, I plan to mentor students in the host group, give talks at American universities on research done in Israel, and connect American and Israeli researchers who work on related problems. Outside the university, I plan to join the local chess community. I am a three-time Israeli champion in bughouse chess, and chess has always connected me with people far from my own field. I see these personal connections as an important part of the Fulbright experience, alongside the research itself.
+Not applicable: the project is theoretical and requires no samples or materials.
 
 \end{document}
